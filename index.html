@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>성탄축하 찬양제 - 은혜 받았나요?</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+  <style>
+    :root {
+      --crimson: #b91c1c;
+      --crimson-dark: #7f1d1d;
+      --o-color: #15803d;
+      --x-color: #475569;
+      --gold: #d97706;
+      --gold-soft: #fffbeb;
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 96px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(127, 29, 29, 0.22);
+    }
+
+    .topbar h1 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      padding-right: 54px;
+      padding-left: 54px;
+    }
+
+    .topbar p {
+      font-size: 0.86rem;
+      opacity: 0.92;
+    }
+
+    .admin-trigger {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-bar {
+      display: flex;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-item {
+      flex: 1;
+      padding: 13px 6px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--crimson);
+      border-bottom-color: var(--crimson);
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .banner {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .pill-wait {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .pill-live {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .ox-card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ox-card.answered-o {
+      border-color: #86efac;
+      background: #fafffb;
+    }
+
+    .ox-card.answered-x {
+      border-color: #cbd5e1;
+      background: #fafafa;
+    }
+
+    .team-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .team-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .team-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .team-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .ox-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ox-btn {
+      width: 44px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.12s ease;
+    }
+
+    .ox-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ox-btn.active-o {
+      background: var(--o-color);
+      border-color: var(--o-color);
+      color: #fff;
+    }
+
+    .ox-btn.active-x {
+      background: var(--x-color);
+      border-color: var(--x-color);
+      color: #fff;
+    }
+
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 25;
+    }
+
+    .primary-cta {
+      width: 100%;
+      max-width: 528px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: var(--o-color);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary-cta:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f1f5f9;
+    }
+
+    .card-box h2,
+    .card-box h3 {
+      font-size: 1.04rem;
+      color: var(--crimson-dark);
+      margin-bottom: 10px;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.94rem;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid #f1f5f9;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-red {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .btn-green {
+      background: var(--o-color);
+      color: #fff;
+    }
+
+    .btn-dark {
+      background: #334155;
+      color: #fff;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-warn {
+      background: #fef2f2;
+      color: var(--crimson);
+      border: 1px solid #fecaca;
+    }
+
+    .tally-item {
+      background: #f9fafb;
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+    }
+
+    .tally-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tally-counts {
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .meter {
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--o-color), #22c55e);
+      transition: width 0.3s ease;
+    }
+
+    .qr-frame {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      margin-top: 10px;
+      background: #ffffff;
+    }
+
+    .qr-canvas-wrap {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-canvas-wrap img,
+    .qr-canvas-wrap canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .receipt-box {
+      background: var(--surface);
+      border: 2px solid var(--o-color);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .helper-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="admin-trigger" onclick="openAdmin()">관리자</button>
+    <h1 id="app-title">성탄축하 찬양제 - 은혜 받았나요?</h1>
+    <p id="app-subtitle">찬양을 들은 뒤 팀마다 O 또는 X를 선택해 주세요</p>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-item active" id="nav-vote" onclick="switchView('vote')">O/X 투표</div>
+    <div class="nav-item" id="nav-result" onclick="switchView('result')">집계현황</div>
+    <div class="nav-item" id="nav-qr" onclick="switchView('qr')">투표 QR</div>
+  </nav>
+
+  <!-- 투표 화면 -->
+  <main class="wrap" id="view-vote">
+    <div class="banner" id="vote-notice">
+      <div id="vote-status-badge" class="status-pill pill-wait">투표 대기 중</div>
+      <div id="vote-guide-text">
+        투표 시작 전에는 팀 이름만 표시되며, 투표가 시작되면 찬양곡명이 함께 보입니다.
+      </div>
+    </div>
+
+    <div id="vote-list"></div>
+
+    <div id="receipt-panel" class="receipt-box hidden">
+      <h2 style="color: var(--o-color); margin-bottom: 8px;">이 기기의 투표가 완료되었습니다</h2>
+      <p class="helper-note" style="margin-bottom: 10px;">
+        한 기기당 1회만 투표할 수 있습니다.
+      </p>
+      <p style="font-size: 0.88rem; margin-bottom: 10px;">
+        O 선택한 팀: <strong id="receipt-o-teams"></strong>
+      </p>
+      <div id="receipt-qr-wrap" class="qr-canvas-wrap" style="margin: 10px auto;">
+        <div id="receipt-qr"></div>
+      </div>
+      <p id="receipt-qr-note" class="helper-note" style="margin-top: 10px;">
+        진행자 집계 기기로 위 QR을 스캔하면 표가 합산됩니다.
+      </p>
+    </div>
+
+    <div class="dock" id="vote-dock">
+      <button class="primary-cta" id="submit-btn" onclick="completeVote()" disabled>
+        투표 시작 대기 중입니다
+      </button>
+    </div>
+  </main>
+
+  <!-- 집계 화면 -->
+  <section class="wrap hidden" id="view-result">
+    <div class="card-box">
+      <div class="row-flex" style="justify-content: space-between; margin-bottom: 6px;">
+        <h2 style="margin: 0;">은혜 집계 (총 <span id="total-submissions">0</span>명 참여)</h2>
+        <button class="btn btn-light" style="padding: 6px 10px; font-size: 0.8rem;" onclick="addManualOxVote()">+ 수동 O/X 입력</button>
+      </div>
+      <p class="helper-note" style="margin-bottom: 12px;">
+        막대는 전체 응답 중 <strong>O 비율</strong>을 나타냅니다. 투표 영수증 QR을 스캔하면 이 기기에 합산됩니다.
+      </p>
+      <div id="result-bars"></div>
+    </div>
+  </section>
+
+  <!-- QR 공유 화면 -->
+  <section class="wrap hidden" id="view-qr">
+    <div class="card-box" style="text-align: center;">
+      <h2>현장 투표용 QR코드</h2>
+      <p class="helper-note">
+        팀 추가/수정, 투표 시작 상태, 집계 숨김 여부가 현재 URL과 QR코드에 즉시 반영됩니다.
+      </p>
+      <div class="qr-frame">
+        <div class="qr-canvas-wrap">
+          <div id="share-qr"></div>
+        </div>
+        <p class="helper-note" style="margin-top: 12px;">
+          등록된 참가팀: <strong id="qr-team-total">0</strong>팀 ·
+          상태: <strong id="qr-live-status">대기 중</strong>
+        </p>
+      </div>
+      <div class="row-flex" style="justify-content: center; margin-top: 14px;">
+        <button class="btn btn-red" onclick="copyShareLink()">투표 링크 복사</button>
+        <button class="btn btn-dark" onclick="saveQrImage()">QR 이미지 저장</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 관리자 화면 -->
+  <section class="wrap hidden" id="view-admin">
+    <div class="card-box">
+      <h3>투표 진행 및 화면 제어</h3>
+      <div class="row-flex" style="margin-bottom: 12px;">
+        <button id="toggle-live-btn" class="btn btn-green" style="flex: 1;" onclick="toggleVoteStarted()">
+          투표 시작하기 (곡명 표시)
+        </button>
+      </div>
+
+      <div class="switch-row">
+        <div>
+          <div style="font-size: 0.92rem; font-weight: 700;">집계현황 탭 숨기기</div>
+          <div class="helper-note">체크하면 일반 투표자 화면에서 '집계현황' 탭이 보이지 않습니다.</div>
+        </div>
+        <input type="checkbox" id="hide-result-check" onchange="toggleHideResult(this.checked)" style="width: 20px; height: 20px;" />
+      </div>
+    </div>
+
+    <div class="card-box">
+      <h3>행사 제목 및 관리자 비밀번호</h3>
+      <div class="row-flex">
+        <input type="text" id="input-title" placeholder="행사 제목" />
+      </div>
+      <div class="row-flex">
+        <input type="text" id="input-passcode" placeholder="새 관리자 비밀번호 (예: 2026)" />
+        <button class="btn btn-dark" onclick="saveSettings()">설정 저장</button>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <h3>참가팀 추가 및 수정 (현재 <span id="admin-team-total">0</span>팀)</h3>
+      <div class="row-flex">
+        <input type="text" id="new-name" placeholder="팀명 (예: 1여전도회)" />
+        <input type="text" id="new-song" placeholder="찬양곡명 (투표 시작 후 노출)" />
+        <button class="btn btn-red" onclick="createTeam()">추가</button>
+      </div>
+      <div id="admin-teams"></div>
+    </div>
+
+    <div class="card-box">
+      <h3>기기 투표 잠금 및 집계 관리</h3>
+      <div class="row-flex" style="margin-bottom: 0;">
+        <button class="btn btn-light" onclick="unlockDeviceVote()">이 기기의 1회 투표 잠금 해제</button>
+        <button class="btn btn-warn" onclick="resetTally()">이 기기의 집계 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const INITIAL_DATA = {
+      title: "성탄축하 찬양제 - 은혜 받았나요?",
+      voteStarted: false,
+      hideResultTab: true,
+      teams: [
+        { id: "t1", name: "유치 & 아동부", song: "기쁘다 구주 오셨네" },
+        { id: "t2", name: "청소년부", song: "저 들 밖에 한밤중에" },
+        { id: "t3", name: "여호수아 선교회", song: "122장 참 반가운 성도여" },
+        { id: "t4", name: "사랑 선교회", song: "88장 내 진정 사모하는" },
+        { id: "t5", name: "최종순 권사님", song: "589장 넓은 들에 익은 곡식" },
+        { id: "t6", name: "믿음 선교회", song: "109장 고요한 밤 거룩한 밤" },
+        { id: "t7", name: "디모데 & 드보라 선교회", song: "저기 저 별이(히즈윌)" },
+        { id: "t8", name: "바울 선교회", song: "실로암" },
+        { id: "t9", name: "사라 선교회", song: "125장 천사들의노래가" },
+        { id: "t10", name: "안암 방송반", song: "사명" },
+        { id: "t11", name: "한나 & 룻 선교회", song: "야곱의 축복" },
+        { id: "t12", name: "안나 선교회", song: "524장 갈길을 밝히 보이시니" },
+        { id: "t13", name: "마르다 선교회", song: "축복해(러빔)" },
+        { id: "t14", name: "생명수", song: "요셉이 기가막혀" }
+      ]
+    };
+
+    const PASSCODE_KEY = "choir_ox_passcode_v1";
+    const TALLY_KEY = "choir_ox_tally_v2";
+    const RECEIPT_KEY = "choir_ox_receipts_v2";
+    const VOTED_LOCK_KEY = "choir_ox_device_voted_v1";
+
+    let state = structuredClone(INITIAL_DATA);
+    let passcode = localStorage.getItem(PASSCODE_KEY) || "1225";
+    let answers = {}; // { [teamId]: "O" | "X" }
+    let tally = {};   // { [teamId]: { o: number, x: number } }
+    let votedRecord = null;
+    let adminAuth = false;
+
+    function escapeText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function ensureTeamTally(teamId) {
+      if (!tally[teamId]) {
+        tally[teamId] = { o: 0, x: 0 };
+      }
+      return tally[teamId];
+    }
+
+    function toCompactPayload() {
+      return {
+        t: state.title,
+        v: state.voteStarted ? 1 : 0,
+        h: state.hideResultTab ? 1 : 0,
+        l: state.teams.map((item) => [item.id, item.name, item.song || ""])
+      };
+    }
+
+    function loadFromLocation() {
+      const hash = window.location.hash || "";
+
+      if (hash.includes("d=")) {
+        try {
+          const raw = hash.split("d=")[1].split("&")[0];
+          const decoded = LZString.decompressFromEncodedURIComponent(raw);
+          if (decoded) {
+            const parsed = JSON.parse(decoded);
+            if (Array.isArray(parsed.l)) {
+              state = {
+                title: parsed.t || INITIAL_DATA.title,
+                voteStarted: Boolean(parsed.v),
+                hideResultTab: parsed.h !== undefined ? Boolean(parsed.h) : true,
+                teams: parsed.l.map((arr, idx) => ({
+                  id: arr[0] || `t${idx + 1}`,
+                  name: arr[1] || "",
+                  song: arr[2] || ""
+                }))
+              };
+            } else if (Array.isArray(parsed.teams)) {
+              state = {
+                ...structuredClone(INITIAL_DATA),
+                ...parsed
+              };
+            }
+          }
+        } catch (err) {
+          console.error("상태 복원 실패:", err);
+        }
+      }
+
+      try {
+        tally = JSON.parse(localStorage.getItem(TALLY_KEY) || "{}");
+      } catch {
+        tally = {};
+      }
+
+      try {
+        const rawLock = localStorage.getItem(VOTED_LOCK_KEY);
+        votedRecord = rawLock ? JSON.parse(rawLock) : null;
+      } catch {
+        votedRecord = null;
+      }
+
+      if (hash.includes("ox=")) {
+        const seq = hash.split("ox=")[1].split("&")[0];
+        const rid = hash.includes("rid=") ? hash.split("rid=")[1].split("&")[0] : "";
+        let seen = [];
+        try {
+          seen = JSON.parse(localStorage.getItem(RECEIPT_KEY) || "[]");
+        } catch {
+          seen = [];
+        }
+
+        if (rid && !seen.includes(rid) && seq.length > 0) {
+          for (let i = 0; i < state.teams.length && i < seq.length; i++) {
+            const teamId = state.teams[i].id;
+            const code = seq[i];
+            if (code === "1" || code === "0") {
+              const entry = ensureTeamTally(teamId);
+              if (code === "1") entry.o += 1;
+              if (code === "0") entry.x += 1;
+            }
+          }
+          seen.push(rid);
+          localStorage.setItem(RECEIPT_KEY, JSON.stringify(seen));
+          localStorage.setItem(TALLY_KEY, JSON.stringify(tally));
+          alert("투표 영수증이 집계에 합산되었습니다.");
+        }
+        syncHash();
+      }
+    }
+
+    function syncHash() {
+      const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(toCompactPayload()));
+      window.history.replaceState(null, "", "#d=" + compressed);
+      renderShareQr();
+    }
+
+    function drawQrInto(element, text, size) {
+      element.innerHTML = "";
+      new QRCode(element, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.L
+      });
+    }
+
+    function renderAll() {
+      document.getElementById("app-title").textContent = state.title;
+      document.getElementById("input-title").value = state.title;
+      document.getElementById("input-passcode").value = passcode;
+      document.getElementById("hide-result-check").checked = Boolean(state.hideResultTab);
+      document.getElementById("admin-team-total").textContent = state.teams.length;
+      document.getElementById("qr-team-total").textContent = state.teams.length;
+      document.getElementById("qr-live-status").textContent = state.voteStarted ? "투표 진행 중" : "대기 중";
+
+      const liveBtn = document.getElementById("toggle-live-btn");
+      if (state.voteStarted) {
+        liveBtn.textContent = "투표 대기 상태로 전환 (곡명 숨김)";
+        liveBtn.className = "btn btn-dark";
+      } else {
+        liveBtn.textContent = "투표 시작하기 (곡명 표시)";
+        liveBtn.className = "btn btn-green";
+      }
+
+      const resultNav = document.getElementById("nav-result");
+      if (state.hideResultTab && !adminAuth) {
+        resultNav.classList.add("hidden");
+        const resultView = document.getElementById("view-result");
+        if (!resultView.classList.contains("hidden")) {
+          switchView("vote");
+        }
+      } else {
+        resultNav.classList.remove("hidden");
+      }
+
+      renderVoteBanner();
+      renderVoteStateView();
+      renderAdminList();
+      renderResults();
+      renderShareQr();
+    }
+
+    function renderVoteBanner() {
+      const badge = document.getElementById("vote-status-badge");
+      const guide = document.getElementById("vote-guide-text");
+
+      if (votedRecord) {
+        badge.className = "status-pill pill-live";
+        badge.textContent = "1회 투표 완료";
+        guide.textContent = "이 기기에서는 이미 투표가 완료되었습니다. 한 기기당 한 번만 투표할 수 있습니다.";
+        return;
+      }
+
+      if (state.voteStarted) {
+        badge.className = "status-pill pill-live";
+        badge.textContent = "투표 진행 중";
+        guide.textContent = "찬양곡명이 공개되었습니다. 모든 팀마다 은혜 받았는지 O 또는 X를 선택해 주세요.";
+      } else {
+        badge.className = "status-pill pill-wait";
+        badge.textContent = "투표 시작 전";
+        guide.textContent = "현재는 참가팀 이름만 표시됩니다. 진행자가 투표를 시작하면 곡명이 함께 보이며 투표할 수 있습니다.";
+      }
+    }
+
+    function renderVoteStateView() {
+      const listEl = document.getElementById("vote-list");
+      const dockEl = document.getElementById("vote-dock");
+      const receiptEl = document.getElementById("receipt-panel");
+
+      if (votedRecord) {
+        listEl.classList.add("hidden");
+        dockEl.classList.add("hidden");
+        receiptEl.classList.remove("hidden");
+        document.getElementById("receipt-o-teams").textContent =
+          Array.isArray(votedRecord.oTeamNames) && votedRecord.oTeamNames.length > 0
+            ? votedRecord.oTeamNames.join(", ")
+            : "없음 (모두 X 선택)";
+
+        const receiptQrBox = document.getElementById("receipt-qr");
+        const receiptQrWrap = document.getElementById("receipt-qr-wrap");
+        const receiptQrNote = document.getElementById("receipt-qr-note");
+
+        if (votedRecord.compactSeq) {
+          receiptQrWrap.classList.remove("hidden");
+          receiptQrNote.classList.remove("hidden");
+          const baseUrl = window.location.href.split("#")[0];
+          const baseHash = (window.location.hash || "").split("&ox=")[0];
+          const targetUrl = `${baseUrl}${baseHash}&ox=${votedRecord.compactSeq}&rid=${votedRecord.rid}`;
+          drawQrInto(receiptQrBox, targetUrl, 200);
+        } else {
+          receiptQrWrap.classList.add("hidden");
+          receiptQrNote.classList.add("hidden");
+        }
+        return;
+      }
+
+      listEl.classList.remove("hidden");
+      dockEl.classList.remove("hidden");
+      receiptEl.classList.add("hidden");
+      renderVoteList();
+    }
+
+    function renderVoteList() {
+      const listEl = document.getElementById("vote-list");
+      listEl.innerHTML = "";
+
+      state.teams.forEach((team, index) => {
+        const picked = answers[team.id];
+        const card = document.createElement("div");
+        card.className = "ox-card" + (picked === "O" ? " answered-o" : picked === "X" ? " answered-x" : "");
+
+        const songHtml = (state.voteStarted && team.song)
+          ? `<div class="team-sub">${escapeText(team.song)}</div>`
+          : "";
+
+        const disabledAttr = state.voteStarted ? "" : "disabled";
+
+        card.innerHTML = `
+          <div class="team-left">
+            <div class="team-badge">${index + 1}</div>
+            <div>
+              <div class="team-title">${escapeText(team.name)}</div>
+              ${songHtml}
+            </div>
+          </div>
+          <div class="ox-group">
+            <button type="button" class="ox-btn ${picked === "O" ? "active-o" : ""}" ${disabledAttr} onclick="pickOx('${team.id}', 'O')">O</button>
+            <button type="button" class="ox-btn ${picked === "X" ? "active-x" : ""}" ${disabledAttr} onclick="pickOx('${team.id}', 'X')">X</button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      updateSubmitButton();
+    }
+
+    function pickOx(teamId, choice) {
+      if (!state.voteStarted || votedRecord) return;
+      if (answers[teamId] === choice) {
+        delete answers[teamId];
+      } else {
+        answers[teamId] = choice;
+      }
+      renderVoteList();
+    }
+
+    function updateSubmitButton() {
+      const btn = document.getElementById("submit-btn");
+      if (!state.voteStarted) {
+        btn.disabled = true;
+        btn.textContent = "투표 시작 대기 중입니다";
+        return;
+      }
+
+      const totalTeams = state.teams.length;
+      const doneCount = state.teams.filter((t) => answers[t.id] === "O" || answers[t.id] === "X").length;
+
+      if (totalTeams === 0) {
+        btn.disabled = true;
+        btn.textContent = "등록된 팀이 없습니다";
+        return;
+      }
+
+      if (doneCount < totalTeams) {
+        btn.disabled = true;
+        btn.textContent = `모든 팀 선택 필요 (${doneCount}/${totalTeams}팀 완료)`;
+      } else {
+        btn.disabled = false;
+        btn.textContent = `은혜 받았나요? 제출하기 (${doneCount}/${totalTeams}팀 완료)`;
+      }
+    }
+
+    function completeVote() {
+      if (!state.voteStarted || votedRecord) return;
+      const totalTeams = state.teams.length;
+      const doneCount = state.teams.filter((t) => answers[t.id] === "O" || answers[t.id] === "X").length;
+      if (totalTeams === 0 || doneCount < totalTeams) return;
+
+      const oTeamNames = [];
+      let compactSeq = "";
+
+      state.teams.forEach((team) => {
+        const choice = answers[team.id];
+        const entry = ensureTeamTally(team.id);
+        if (choice === "O") {
+          entry.o += 1;
+          oTeamNames.push(team.name);
+          compactSeq += "1";
+        } else if (choice === "X") {
+          entry.x += 1;
+          compactSeq += "0";
+        } else {
+          compactSeq += "2";
+        }
+      });
+
+      const rid = Math.random().toString(36).slice(2, 6);
+      votedRecord = {
+        rid,
+        oTeamNames,
+        compactSeq
+      };
+
+      localStorage.setItem(TALLY_KEY, JSON.stringify(tally));
+      localStorage.setItem(VOTED_LOCK_KEY, JSON.stringify(votedRecord));
+
+      renderVoteBanner();
+      renderVoteStateView();
+      renderResults();
+    }
+
+    function unlockDeviceVote() {
+      if (!confirm("이 기기에 걸린 '1회 투표 완료' 잠금을 해제할까요?")) return;
+      votedRecord = null;
+      answers = {};
+      localStorage.removeItem(VOTED_LOCK_KEY);
+      renderAll();
+      alert("이 기기의 투표 잠금이 해제되었습니다.");
+    }
+
+    function renderResults() {
+      const container = document.getElementById("result-bars");
+      container.innerHTML = "";
+
+      let maxParticipants = 0;
+      const rows = state.teams.map((team, idx) => {
+        const entry = tally[team.id] || { o: 0, x: 0 };
+        const total = (entry.o || 0) + (entry.x || 0);
+        if (total > maxParticipants) maxParticipants = total;
+        return {
+          ...team,
+          number: idx + 1,
+          oCount: entry.o || 0,
+          xCount: entry.x || 0,
+          total
+        };
+      }).sort((a, b) => b.oCount - a.oCount);
+
+      document.getElementById("total-submissions").textContent = maxParticipants;
+
+      rows.forEach((row) => {
+        const oRate = row.total > 0 ? Math.round((row.oCount / row.total) * 100) : 0;
+        const el = document.createElement("div");
+        el.className = "tally-item";
+        el.innerHTML = `
+          <div class="tally-top">
+            <span>${row.number}. ${escapeText(row.name)}</span>
+            <span class="tally-counts">
+              <strong style="color: var(--o-color);">O ${row.oCount}</strong> /
+              <strong style="color: var(--x-color);">X ${row.xCount}</strong>
+              (${oRate}%)
+            </span>
+          </div>
+          <div class="meter">
+            <div class="meter-fill" style="width: ${oRate}%;"></div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    function renderShareQr() {
+      const box = document.getElementById("share-qr");
+      if (!box) return;
+      drawQrInto(box, window.location.href, 248);
+    }
+
+    function copyShareLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("현재 설정이 담긴 투표 주소가 복사되었습니다.");
+      });
+    }
+
+    function saveQrImage() {
+      const img = document.querySelector("#share-qr img");
+      if (!img) return;
+      const a = document.createElement("a");
+      a.href = img.src;
+      a.download = "성탄찬양제_OX투표QR.png";
+      a.click();
+    }
+
+    function openAdmin() {
+      if (!adminAuth) {
+        const input = prompt("관리자 비밀번호를 입력하세요");
+        if (input !== passcode) {
+          alert("비밀번호가 일치하지 않습니다.");
+          return;
+        }
+        adminAuth = true;
+        renderAll();
+      }
+      switchView("admin");
+    }
+
+    function toggleVoteStarted() {
+      state.voteStarted = !state.voteStarted;
+      syncHash();
+      renderAll();
+    }
+
+    function toggleHideResult(checked) {
+      state.hideResultTab = Boolean(checked);
+      syncHash();
+      renderAll();
+    }
+
+    function saveSettings() {
+      const nextTitle = document.getElementById("input-title").value.trim();
+      const nextCode = document.getElementById("input-passcode").value.trim();
+      if (nextTitle) state.title = nextTitle;
+      if (!nextCode) {
+        alert("관리자 비밀번호는 비워둘 수 없습니다.");
+        document.getElementById("input-passcode").value = passcode;
+        return;
+      }
+      passcode = nextCode;
+      localStorage.setItem(PASSCODE_KEY, passcode);
+      syncHash();
+      renderAll();
+      alert("설정이 저장되고 QR코드 주소가 갱신되었습니다.");
+    }
+
+    function createTeam() {
+      const nameInput = document.getElementById("new-name");
+      const songInput = document.getElementById("new-song");
+      const name = nameInput.value.trim();
+      const song = songInput.value.trim();
+
+      if (!name) {
+        alert("팀명을 입력해 주세요.");
+        return;
+      }
+
+      state.teams.push({
+        id: "t" + (state.teams.length + 1) + "_" + Date.now().toString(36).slice(-3),
+        name,
+        song
+      });
+
+      nameInput.value = "";
+      songInput.value = "";
+      syncHash();
+      renderAll();
+    }
+
+    function editTeamItem(index) {
+      const item = state.teams[index];
+      const nextName = prompt("팀명 수정:", item.name);
+      if (nextName === null) return;
+      const nextSong = prompt("찬양곡명 수정:", item.song || "");
+      if (nextSong === null) return;
+
+      if (nextName.trim()) {
+        item.name = nextName.trim();
+        item.song = nextSong.trim();
+        syncHash();
+        renderAll();
+      }
+    }
+
+    function deleteTeamItem(index) {
+      const target = state.teams[index];
+      if (!confirm(`'${target.name}' 팀을 삭제할까요?`)) return;
+      state.teams.splice(index, 1);
+      delete answers[target.id];
+      syncHash();
+      renderAll();
+    }
+
+    function renderAdminList() {
+      const list = document.getElementById("admin-teams");
+      list.innerHTML = "";
+
+      state.teams.forEach((team, idx) => {
+        const row = document.createElement("div");
+        row.className = "admin-row";
+        row.innerHTML = `
+          <div>
+            <strong>${idx + 1}. ${escapeText(team.name)}</strong>
+            <div class="helper-note">${escapeText(team.song || "찬양곡 미입력")}</div>
+          </div>
+          <div class="row-flex" style="margin: 0;">
+            <button class="btn btn-light" style="padding: 6px 10px; font-size: 0.8rem;" onclick="editTeamItem(${idx})">수정</button>
+            <button class="btn btn-warn" style="padding: 6px 10px; font-size: 0.8rem;" onclick="deleteTeamItem(${idx})">삭제</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function resetTally() {
+      if (!confirm("현재 기기의 O/X 집계를 모두 초기화할까요?")) return;
+      tally = {};
+      localStorage.removeItem(TALLY_KEY);
+      localStorage.removeItem(RECEIPT_KEY);
+      renderResults();
+      alert("집계가 초기화되었습니다.");
+    }
+
+    function addManualOxVote() {
+      const rawNum = prompt(`표를 추가할 팀 번호를 입력하세요 (1~${state.teams.length}):`);
+      const index = parseInt(rawNum, 10) - 1;
+      if (Number.isNaN(index) || index < 0 || index >= state.teams.length) return;
+      const oxRaw = (prompt("O 또는 X를 입력하세요:") || "").trim().toUpperCase();
+      if (oxRaw !== "O" && oxRaw !== "X") return;
+      const entry = ensureTeamTally(state.teams[index].id);
+      if (oxRaw === "O") entry.o += 1;
+      else entry.x += 1;
+      localStorage.setItem(TALLY_KEY, JSON.stringify(tally));
+      renderResults();
+    }
+
+    function switchView(viewName) {
+      if (viewName === "result" && state.hideResultTab && !adminAuth) {
+        viewName = "vote";
+      }
+
+      ["vote", "result", "qr", "admin"].forEach((name) => {
+        document.getElementById("view-" + name).classList.add("hidden");
+        const nav = document.getElementById("nav-" + name);
+        if (nav) nav.classList.remove("active");
+      });
+
+      document.getElementById("view-" + viewName).classList.remove("hidden");
+      const currentNav = document.getElementById("nav-" + viewName);
+      if (currentNav) currentNav.classList.add("active");
+
+      if (viewName === "qr") {
+        renderShareQr();
+      }
+    }
+
+    loadFromLocation();
+    if (!(window.location.hash || "").includes("d=")) {
+      syncHash();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
